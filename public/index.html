@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHAS - Doctor Search & Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🏥 OHAS</h1>
+            <p>Online Healthcare Appointment System</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Find a Doctor</h2>
+                <div class="search-form">
+                    <label for="specialization">Specialization:</label>
+                    <select id="specialization">
+                        <option value="">All Specializations</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="dermatology">Dermatology</option>
+                    </select>
+                    <button onclick="searchDoctors()">Search</button>
+                </div>
+            </section>
+
+            <!-- Doctors List -->
+            <section class="doctors-section">
+                <h2>Available Doctors</h2>
+                <div id="doctorsList" class="doctors-grid">
+                    <!-- Doctors will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Booking Section -->
+            <section class="booking-section" id="bookingSection" style="display: none;">
+                <h2>Book an Appointment</h2>
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label for="patientId">Patient ID:</label>
+                        <input type="text" id="patientId" placeholder="e.g., p101" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctorSelect">Doctor:</label>
+                        <select id="doctorSelect" required>
+                            <option value="">Select a doctor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="slotSelect">Available Slot:</label>
+                        <select id="slotSelect" required>
+                            <option value="">Select a time slot</option>
+                        </select>
+                    </div>
+                    <button onclick="bookAppointment()" class="btn-book">Confirm Booking</button>
+                    <button onclick="cancelBooking()" class="btn-cancel">Cancel</button>
+                </div>
+            </section>
+
+            <!-- Booking Confirmation -->
+            <section id="confirmationSection" class="confirmation-section" style="display: none;">
+                <h2>✅ Booking Confirmed!</h2>
+                <div class="confirmation-details">
+                    <p><strong>Appointment ID:</strong> <span id="appointmentId"></span></p>
+                    <p><strong>Doctor:</strong> <span id="confirmDoctor"></span></p>
+                    <p><strong>Patient ID:</strong> <span id="confirmPatient"></span></p>
+                    <p><strong>Date & Time:</strong> <span id="confirmSlot"></span></p>
+                    <p><strong>Status:</strong> <span id="confirmStatus"></span></p>
+                </div>
+                <button onclick="resetUI()" class="btn-reset">Book Another Appointment</button>
+            </section>
+
+            <!-- Error Messages -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 OHAS - Online Healthcare Appointment System</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
